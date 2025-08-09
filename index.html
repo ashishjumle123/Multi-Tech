@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Tech Computer - Professional Digital Solutions</title>
+    
+    <!-- Google Fonts - Modern fonts for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        /* --- 1. Global Styles & Variables --- */
+        :root {
+            --primary-color: #4361ee;
+            --primary-light: #4895ef;
+            --secondary-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #495057;
+            --border-color: #dee2e6;
+            --light-color: #fff;
+            --accent-color: #f72585;
+            --gradient-primary: linear-gradient(135deg, #4361ee, #3a0ca3);
+            
+            --main-font: 'Poppins', sans-serif;
+            
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease-in-out;
+            --border-radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--main-font);
+            font-size: 16px;
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section { padding: 6rem 0; }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+        
+        p.section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+            color: var(--text-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--gradient-primary);
+            color: var(--light-color);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .btn:hover::before { width: 100%; }
+        .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+        /* --- 2. Navigation Bar with Profile Image --- */
+        .header {
+            background-color: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(222,226,230,0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+        
+        .navbar .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            margin-right: 5px;
+        }
+        
+        .nav-right-cluster {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-menu { 
+            list-style: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 2.5rem; 
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover { color: var(--primary-color); }
+        .nav-menu a:hover::after { width: 100%; }
+        
+        .nav-profile-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-light);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .nav-profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .nav-toggle { display: none; }
+
+        /* --- 3. Hero (Home) Section --- */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            padding-top: 80px;
+            background: linear-gradient(135deg, rgba(248,249,250,0.9), rgba(255,255,255,0.9));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(67,97,238,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(247,37,133,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        .hero-content { 
+            max-width: 800px; 
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .hero-content p { 
+            font-size: 1.2rem; 
+            margin-bottom: 2.5rem; 
+            color: var(--text-color);
+        }
+
+        /* --- 4. Services Section with Details Button --- */
+        #services {
+            background-color: var(--light-color);
+            position: relative;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(222,226,230,0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--gradient-primary);
+            opacity: 0.05;
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .service-card:hover::before {
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .service-icon { 
+            font-size: 2.5rem; 
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem; 
+        }
+        
+        .service-card h3 { 
+            font-size: 1.3rem; 
+            font-weight: 600; 
+            color: var(--dark-color); 
+            margin-bottom: 1rem; 
+        }
+        
+        .service-card p { 
+            font-size: 1rem; 
+            flex-grow: 1; 
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-details {
+            align-self: flex-start;
+            padding: 10px 24px;
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            font-weight: 500;
+            border-radius: 30px;
+        }
+        
+        .btn-details:hover { 
+            background: var(--primary-color); 
+            color: var(--light-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- 5. Contact Section --- */
+        #contact {
+            background-color: var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(67,97,238,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info-item { 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 1.5rem; 
+            margin-bottom: 2.5rem; 
+        }
+        
+        .contact-icon {
+            flex-shrink: 0; 
+            font-size: 1.2rem; 
+            color: var(--light-color);
+            width: 50px; 
+            height: 50px; 
+            background: var(--gradient-primary);
+            border-radius: 50%; 
+            display: grid; 
+            place-items: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .contact-info-item:hover .contact-icon {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .contact-text h4 { 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            margin-bottom: 0.5rem; 
+            color: var(--dark-color);
+        }
+        
+        .contact-text a { 
+            color: var(--text-color); 
+            text-decoration: none; 
+            transition: var(--transition);
+        }
+        
+        .contact-text a:hover { 
+            color: var(--primary-color); 
+        }
+        
+        .contact-map iframe { 
+            width: 100%; 
+            height: 450px; 
+            border-radius: var(--border-radius); 
+            border: none;
+            box-shadow: var(--shadow-md); 
+        }
+        
+        /* --- 6. Footer --- */
+        .footer {
+            background: var(--gradient-primary);
+            color: rgba(255,255,255,0.8);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        .footer p {
+            margin: 0;
+        }
+
+        /* --- 7. Details Modal --- */
+        .modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--light-color);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            transform: translateY(-30px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-close-btn {
+            position: absolute;
+            top: 1.5rem; 
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: #aaa;
+            cursor: pointer;
+            line-height: 1;
+            transition: var(--transition);
+        }
+        
+        .modal-close-btn:hover { 
+            color: var(--dark-color); 
+            transform: rotate(90deg);
+        }
+        
+        #modal-title {
+            font-size: 1.6rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        #modal-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+        
+        #modal-body ol {
+            padding-left: 1.5rem;
+        }
+        
+        #modal-body li {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            position: relative;
+        }
+        
+        #modal-body li::marker {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        #modal-body li strong {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        /* --- 8. Responsive Design --- */
+        @media (max-width: 1100px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 992px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 4rem 0; }
+            .nav-toggle { 
+                display: block; 
+                font-size: 1.5rem; 
+                background: none; 
+                border: none; 
+                cursor: pointer; 
+                z-index: 10;
+                color: var(--dark-color);
+            }
+            
+            .nav-right-cluster { gap: 1.5rem; }
+            
+            .nav-menu {
+                position: fixed; 
+                top: 0; 
+                right: -100%;
+                width: 80%; 
+                height: 100vh;
+                background-color: var(--light-color);
+                flex-direction: column; 
+                justify-content: center;
+                gap: 2.5rem; 
+                transition: right 0.4s ease;
+                box-shadow: var(--shadow-lg);
+                z-index: 9;
+            }
+            
+            .nav-menu.active { right: 0; }
+            
+            #hero { 
+                padding: 6rem 0 4rem; 
+                height: auto; 
+                min-height: calc(100vh - 80px); 
+            }
+            
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2rem; }
+            .btn { padding: 10px 20px; }
+            .modal-content { padding: 2rem; }
+        }
+        
+        /* --- 9. Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        /* Staggered animation delay for services */
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        /* About Section Styles */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .about-text ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .about-text ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        
+        .about-text ul li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#" class="logo">
+                <img src="multitech_logo.svg" alt="Multi Tech Logo" class="logo-img">
+                <span style="margin-left: 10px;">Multi Tech</span>
+            </a>
+            <div class="nav-right-cluster">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <img src="dj1.jpg" alt="Proprietor" class="nav-profile-img">
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="hero">
+            <div class="hero-content container" data-aos="fade-up">
+                <h1>Professional Digital & Offline Services</h1>
+                <p>We provide fast, reliable, and expert assistance for all your government applications, financial transactions, and document needs, all in one place.</p>
+                <a href="#services" class="btn">Discover Our Services</a>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Our Core Services</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">We focus on providing essential services efficiently and accurately to save you time and effort.</p>
+                <div class="services-grid" id="services-grid">
+                    <!-- Card 1 -->
+                    <div class="service-card animate-fadeInUp" data-service="online-apps" data-aos="fade-up" data-aos-delay="150">
+                        <div class="service-icon"><i class="fas fa-file-lines"></i></div>
+                        <h3>Online Applications</h3>
+                        <p>Govt. schemes, job portals, and university admissions.</p>
+                        <a href="#" class="btn btn-details">Show Details</a>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="service-card animate-fadeInUp" data-service="id-cards" data-aos="fade-up" data-aos-delay="200">
+                        <div class="service-icon"><i class="fas fa-id-card"></i></div>
+                        <h3>ID Card Services</h3>
+                        <p>PAN & Aadhaar applications, corrections, and linking.</p>
+                        <a href="#" class="btn btn-details">Show Details</a>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="service-card animate-fadeInUp" data-service="financial" data-aos="fade-up" data-aos-delay="250">
+                        <div class="service-icon"><i class="fas fa-money-check-dollar"></i></div>
+                        <h3>Financial Transactions</h3>
+                        <p>AEPS cash withdrawal, bill payments, and balance inquiries.</p>
+                        <a href="#" class="btn btn-details">Show Details</a>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="service-card animate-fadeInUp" data-service="printing" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-icon"><i class="fas fa-print"></i></div>
+                        <h3>Printing & Scanning</h3>
+                        <p>High-quality color and B&W printing, scanning, and lamination.</p>
+                        <a href="#" class="btn btn-details">Show Details</a>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="service-card animate-fadeInUp" data-service="certificates" data-aos="fade-up" data-aos-delay="350">
+                        <div class="service-icon"><i class="fas fa-award"></i></div>
+                        <h3>Govt. Certificates</h3>
+                        <p>Assistance for caste, income, and domicile certificates.</p>
+                        <a href="#" class="btn btn-details">Show Details</a>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="service-card animate-fadeInUp" data-service="travel" data-aos="fade-up" data-aos-delay="400">
+                        <div class="service-icon"><i class="fas fa-train-subway"></i></div>
+                        <h3>Travel Bookings</h3>
+                        <p>Convenient booking services for both train and flight tickets.</p>
+                        <a href="#" class="btn btn-details">Show Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">About Our Offline Business</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Multi Tech is a trusted local business serving the Chapegadi community with essential digital and offline services.</p>
+                
+                <div class="about-content" data-aos="fade-up" data-aos-delay="150">
+                    <div class="about-text">
+                        <h3>Your One-Stop Solution</h3>
+                        <p>Established to bridge the digital divide in rural areas, Multi Tech provides essential services that would otherwise require traveling to larger towns. We help local residents save time, money, and effort by offering all necessary government and digital services under one roof.</p>
+                        
+                        <h3>Our Commitment</h3>
+                        <p>We are committed to providing accurate, timely, and affordable services to our community. Our experienced staff ensures that all applications and transactions are processed correctly the first time, avoiding delays and complications.</p>
+                        
+                        <h3>Business Hours</h3>
+                        <p><strong>Monday to Saturday:</strong> 9:00 AM - 7:00 PM<br>
+                        <strong>Sunday:</strong> 10:00 AM - 2:00 PM (Limited Services)</p>
+                        
+                        <h3>Why Choose Us?</h3>
+                        <ul>
+                            <li>Experienced and knowledgeable staff</li>
+                            <li>Quick turnaround time for all services</li>
+                            <li>Transparent pricing with no hidden charges</li>
+                            <li>Guidance throughout the application process</li>
+                            <li>Regular updates on application status</li>
+                            <li>Convenient location in the heart of Chapegadi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                 <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+                 <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">We are available for all your needs. Visit our shop or contact us directly.</p>
+                 <div class="contact-wrapper">
+                    <div class="contact-info" data-aos="fade-right" data-aos-delay="150">
+                         <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                            <div class="contact-text">
+                                <h4>Location</h4>
+                                <p>At post Chapegadi, Ta. Kuhi, Dist. Nagpur, Maharashtra 441208</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-text">
+                                <h4>Call Us</h4>
+                                <p><a href="tel:+918446033317">Dinesh Jumle: +91 8446033317</a></p>
+                                <p><a href="tel:+919284087021">Naresh Jumle: +91 9284087021</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p><a href="mailto:dineshjumle@gmail.com">dineshjumle@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-map" data-aos="fade-left" data-aos-delay="200">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14902.102856238686!2d79.3350258778602!3d20.971262145325514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4e7381254261d%3A0x457c6c65962b147d!2sChapegadi%2C%20Maharashtra%20441208!5e0!3m2!1sen!2sin!4v1672851145693!5m2!1sen!2sin" title="Google Map of our location" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Multi Tech Computer. Created with professional care. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Details Modal Structure -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close-btn" id="modal-close-btn">×</span>
+            <h3 id="modal-title">Service Details</h3>
+            <div id="modal-body">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS animation library
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true
+        });
+        
+        // --- MOBILE NAVIGATION TOGGLE ---
+        const navMenu = document.getElementById('nav-menu');
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = navMenu.querySelectorAll('a');
+
+        const toggleMenu = () => {
+            navMenu.classList.toggle('active');
+            const isMenuOpen = navMenu.classList.contains('active');
+            navToggle.innerHTML = isMenuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        };
+
+        navToggle.addEventListener('click', toggleMenu);
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navMenu.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // --- SERVICE DETAILS MODAL LOGIC ---
+        const servicesGrid = document.getElementById('services-grid');
+        const modal = document.getElementById('details-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const closeModalBtn = document.getElementById('modal-close-btn');
+
+        // Database of required documents for each service
+        const serviceDocsData = {
+            'online-apps': {
+                title: 'Online Applications',
+                docs: [
+                    'Aadhaar Card (for identity and address proof)',
+                    'Recent Passport Size Photograph (scanned)',
+                    'Signature (scanned on white paper)',
+                    'Educational Qualification Certificates (as per requirement)',
+                    'Caste/Income Certificate (if applicable)',
+                    'Active Mobile Number & Email ID for OTP verification'
+                ]
+            },
+            'id-cards': {
+                title: 'ID Card Services (PAN & Aadhaar)',
+                docs: [
+                    '<strong>For New Aadhaar Card:</strong> Proof of Identity (POI), Proof of Address (POA), Date of Birth proof, and recent passport size photograph.',
+                    '<strong>For Aadhaar Update:</strong> Original Aadhaar Card, supporting proof for the change (e.g., Marriage Certificate for name, Rent Agreement for address).',
+                    '<strong>For Aadhaar Biometric Update:</strong> Original Aadhaar Card and the cardholder must be present in person.',
+                    '<strong>For Aadhaar Card Download:</strong> Aadhaar number or Enrollment ID and registered mobile number for OTP verification.',
+                    '<strong>For New PAN:</strong> Aadhaar Card, Proof of Date of Birth (e.g., 10th Marksheet).',
+                    '<strong>For PAN Correction:</strong> Original PAN Card, Aadhaar Card for proof.'
+                ]
+            },
+            'financial': {
+                title: 'Financial Transactions',
+                docs: [
+                    '<strong>For AEPS (Aadhaar Enabled Payment System):</strong>',
+                    '- Aadhaar Card linked with your bank account',
+                    '- Your Bank Name',
+                    '- Your fingerprint for biometric authentication',
+                    '- No need to carry your passbook or ATM card',
+                    '<strong>For Money Transfer:</strong>',
+                    '- Beneficiary account number and IFSC code',
+                    '- Beneficiary name as per bank records',
+                    '- Valid ID proof of the sender',
+                    '<strong>For Bill Payments:</strong>',
+                    '- Consumer/Connection ID or bill with barcode',
+                    '- Name of the service provider',
+                    '- Mobile number for receipt',
+                    '<strong>For Mobile/DTH Recharge:</strong>',
+                    '- Mobile number or DTH customer ID',
+                    '- Service provider name',
+                    '- Recharge amount'
+                ]
+            },
+            'printing': {
+                title: 'Printing & Scanning',
+                docs: [
+                    'Bring your document in a Pen Drive or share via WhatsApp/Email.',
+                    'For photocopies, please bring the original documents.',
+                    'Specify if you need Color or Black & White printouts.',
+                    'Lamination services are available for printed documents.'
+                ]
+            },
+            'certificates': {
+                title: 'Government Certificates',
+                docs: [
+                    '<strong>For Domicile Certificate:</strong>',
+                    '- Proof of residence (Electricity bill, Property tax receipt)',
+                    '- School Leaving Certificate showing residence in the state',
+                    '- Aadhaar Card with current address',
+                    '- Passport size photographs',
+                    '- Application form with proper attestation',
+                    '<strong>For Income Certificate:</strong>',
+                    '- Aadhaar Card of all family members',
+                    '- Ration Card',
+                    '- Talathi Report/Revenue Department verification',
+                    '- Salary certificate or IT returns (if applicable)',
+                    '- Affidavit stating current income from all sources',
+                    '- Passport size photographs',
+                    '<strong>For Caste Certificate:</strong>',
+                    '- School Leaving Certificate of applicant showing caste',
+                    '- School Leaving Certificate of father/grandfather',
+                    '- Father\'s/Grandfather\'s Caste Certificate',
+                    '- Ration Card showing family details',
+                    '- Affidavit confirming caste status',
+                    '- Passport size photographs',
+                    '<strong>For OBC/EWS Certificate:</strong>',
+                    '- Proof of belonging to OBC/EWS category',
+                    '- Income proof of family',
+                    '- Aadhaar Card and Ration Card',
+                    '- Passport size photographs',
+                    '<strong>Note:</strong> Requirements may vary based on specific government rules. We provide complete assistance in filling forms and submitting applications.'
+                ]
+            },
+            'travel': {
+                title: 'Travel Bookings',
+                docs: [
+                    '<strong>For Train Tickets:</strong> Full Name, Age, and Gender of all passengers. A government-issued ID (like Aadhaar) is needed during travel.',
+                    '<strong>For Flight Tickets:</strong> Full Name as per government ID, Date of Birth, and contact information for all passengers.',
+                    'Please confirm the travel date and destination before booking.'
+                ]
+            }
+        };
+
+        // Function to open the modal
+        const openModal = (serviceId) => {
+            const serviceData = serviceDocsData[serviceId];
+            if (!serviceData) return;
+
+            modalTitle.innerText = serviceData.title;
+            
+            let content = '<h4>Required Documents & Steps:</h4>';
+            content += '<ol>';
+            serviceData.docs.forEach(doc => {
+                content += `<li>${doc}</li>`;
+            });
+            content += '</ol>';
+            modalBody.innerHTML = content;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+        };
+
+        // Function to close the modal
+        const closeModal = () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = ''; // Re-enable scrolling
+        };
+
+        // Event listener for all "Show Details" buttons
+        servicesGrid.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn-details')) {
+                e.preventDefault();
+                const serviceCard = e.target.closest('.service-card');
+                const serviceId = serviceCard.dataset.service;
+                openModal(serviceId);
+            }
+        });
+
+        // Event listeners for closing the modal
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) { // Close if clicked on the background overlay
+                closeModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
